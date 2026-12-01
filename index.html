@@ -241,9 +241,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .gbarra .seg{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:4px}
 .gbarra .seg button{background:none;border:0;border-radius:5px;padding:7px 14px;font:500 13px var(--f-mono);color:var(--muted);cursor:pointer}
 .gbarra .seg button[aria-pressed="true"]{background:var(--c);color:#fff}
+#gflut{position:fixed;right:24px;bottom:22px;z-index:60}
+#gflut .gbusca{box-shadow:0 8px 28px rgba(10,40,22,.22),0 2px 6px rgba(10,40,22,.12);padding:10px 14px;border-radius:12px;background:#fff}
+#gflut .gbusca svg{width:20px;height:20px}
 .gbusca{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:5px 10px;color:var(--muted);cursor:text;transition:border-color .15s,box-shadow .15s}
 .gbusca:focus-within,.gbusca.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
-.gbusca input{border:0;outline:0;background:none;font:500 13px var(--f-mono);color:#0d1a12;width:250px}
+.gbusca input{border:0;outline:0;background:none;font:500 14px var(--f-mono);color:#0d1a12;width:300px}
+@media (max-width:640px){#gflut{left:12px;right:12px;bottom:12px}#gflut .gbusca{display:flex}#gflut .gbusca input{width:100%;min-width:0}}
 .gbusca input::-webkit-search-cancel-button{display:none}
 .gbusca small{font:500 11px var(--f-mono);color:var(--c);white-space:nowrap}
 .gbusca button{border:0;background:none;font-size:18px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
@@ -649,12 +653,13 @@ function paneCrono(k){
       +(as?(q&&!GV.aberto.has(s.cod)?s.ats.filter(a=>bate(a.cod,a.nome,a.resp)):s.ats).map(a=>`<div class="gr ga"><div class="gl"><span></span><span class="gc">${hl(a.cod)}</span><span class="gn">${hl(a.nome)}${a.resp?`<small>${hl(a.resp)}</small>`:""}</span><span class="gst ${a.conf?"c-sem":SIT_CLS[a.sit]}">${a.conf?"Conferir datas":a.sit}</span></div><div class="gt">${hoje}${barra(a,true)}</div></div>`).join(""):"");}).join(""):"");}).join("");
   const mcs=M.marcos.filter(m=>bate(m.cod,m.nome,m.macro)); if(q) achados+=mcs.length;
   const marcos=mcs.map(m=>`<div class="gr gmc"><div class="gl"><span></span><span class="gc">${hl(m.cod)}</span><span class="gn">${hl(m.nome)}<small>${hl(cap(m.macro))}</small></span><span class="gst ${m.dia==null?"c-sem":m.dia<T?"c-ok":"c-ini"}">${m.dia==null?"Sem data":m.dia<T?"Atingido":"Previsto"}</span></div><div class="gt">${hoje}${m.dia!=null?`<span class="gdia" style="left:${X(m.dia)+px/2}px" title="${esc(m.nome)} · ${fD(m.dia)}">◆</span><span class="gdt" style="left:${X(m.dia)+px/2+12}px">${fD(m.dia)}</span>`:""}</div></div>`).join("");
+  GV.buscaHtml=`<label class="gbusca${GV.q?" on":""}" title="Pesquisar no cronograma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="gq" type="search" placeholder="Pesquisar etapa, atividade, responsável…" value="${esc(GV.q||"")}" autocomplete="off">${GV.q?`<small>${achados} ${achados===1?"resultado":"resultados"}</small><button type="button" id="gqx" title="Limpar">×</button>`:""}</label>`;
   const kp=(t,v,extra="")=>`<div class="gk"><span>${t}</span><b class="num">${v}</b>${extra}</div>`;
   return head(n,"Macroetapas, subetapas e atividades da obra. Clique na seta para abrir cada nível ou use “Abrir tudo”.")+`
   <div class="gks">${kp("Início da obra",fD(M.ini))}${kp("Término previsto",fD(M.fim))}${kp("Prazo total",`${prazo} dias`)}${kp("Prazo decorrido",`${Math.round(dec*100)}%`,`<i class="gpb"><i style="width:${dec*100}%"></i></i>`)}${kp("Macroetapas",`${nC} concluídas · ${nA} em andamento`,`<small>de ${M.macros.length}</small>`)}</div>
   <div class="gbarra"><div class="seg" role="group" aria-label="Escala"><button data-gm="sem" aria-pressed="${GV.modo==="sem"}">Semanas</button><button data-gm="dia" aria-pressed="${GV.modo==="dia"}">Dias</button></div>
     <div class="seg" role="group" aria-label="Detalhe"><button data-gx="1">Abrir tudo</button><button data-gx="0">Só macroetapas</button></div>
-    <div class="gleg"><span><i class="lx"></i>Executado (até hoje)</span><span><i class="lp"></i>Planejado</span><span><i class="lh"></i>Hoje · ${fD(T)}</span><label class="gbusca${GV.q?" on":""}" title="Pesquisar no cronograma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="gq" type="search" placeholder="Pesquisar etapa, atividade, responsável…" value="${esc(GV.q||"")}" autocomplete="off">${GV.q?`<small>${achados} ${achados===1?"resultado":"resultados"}</small><button type="button" id="gqx" title="Limpar">×</button>`:""}</label><span><b style="color:#c7861a">◆</b> Marco</span></div></div>
+    <div class="gleg"><span><i class="lx"></i>Executado (até hoje)</span><span><i class="lp"></i>Planejado</span><span><i class="lh"></i>Hoje · ${fD(T)}</span><span><b style="color:#c7861a">◆</b> Marco</span></div></div>
   <div class="gwrap" id="gwrap"><div class="gin ${GV.modo}" style="--W:${W}px;--px:${px}px;--off:${((T0-T0)%7)*px}px">
     <div class="gr gh1"><div class="gl"><span></span><span class="gc">Cód.</span><span class="gn">Etapa / atividade</span><span class="gst0">Situação</span></div><div class="gt">${meses}</div></div>
     <div class="gr gh2"><div class="gl"></div><div class="gt">${sub}<b class="ghl" style="left:${X(T)+px/2}px">HOJE</b></div></div>
@@ -667,6 +672,8 @@ function paneCrono(k){
 addEventListener("resize",()=>{ if(state.e===ETAPAS.length-1&&GV.modo==="sem"){ clearTimeout(GV.rt); GV.rt=setTimeout(render,200);} });
 function ligarCrono(){
   const st=document.getElementById("stage");
+  let fl=document.getElementById("gflut"); if(!fl){ fl=document.createElement("div"); fl.id="gflut"; document.body.appendChild(fl); }
+  fl.innerHTML=GV.buscaHtml||"";
   const qi=document.getElementById("gq");
   if(qi){ qi.oninput=()=>{ clearTimeout(GV.qt); GV.qt=setTimeout(()=>{ GV.q=qi.value; GV.foco=qi.selectionStart; render(); },180); };
     qi.onkeydown=e=>{ e.stopPropagation(); if(e.key==="Escape"){ GV.q=""; GV.foco=0; render(); } };
@@ -838,7 +845,7 @@ function render(){
   st.innerHTML=`<section class="pane on${mesma?" fixo":""}" role="tabpanel">${[paneGalpao,paneArm,panePrev,paneInv,paneCrono][state.e](state.o)}</section>`;
   if(state.e===0) startGalpao(o);
   if(state.e===3) drawPar(state.o);
-  if(state.e===4) ligarCrono();
+  if(state.e===4) ligarCrono(); else { const fl=document.getElementById("gflut"); if(fl) fl.remove(); }
   if(mesma){ st.style.minHeight=""; scrollTo(scrollX,y); }
   st.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{state.e=+b.dataset.go;render();});
   st.querySelectorAll(".sig>button").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.toggleAttribute("open-cat");b.setAttribute("aria-expanded",c.hasAttribute("open-cat"));});
