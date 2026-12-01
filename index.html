@@ -241,7 +241,15 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .gbarra .seg{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:4px}
 .gbarra .seg button{background:none;border:0;border-radius:5px;padding:7px 14px;font:500 13px var(--f-mono);color:var(--muted);cursor:pointer}
 .gbarra .seg button[aria-pressed="true"]{background:var(--c);color:#fff}
-.gleg{display:flex;flex-wrap:wrap;gap:16px;font:500 12px var(--f-mono);color:var(--muted)}
+.gbusca{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:5px 10px;color:var(--muted);cursor:text;transition:border-color .15s,box-shadow .15s}
+.gbusca:focus-within,.gbusca.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.gbusca input{border:0;outline:0;background:none;font:500 13px var(--f-mono);color:#0d1a12;width:250px}
+.gbusca input::-webkit-search-cancel-button{display:none}
+.gbusca small{font:500 11px var(--f-mono);color:var(--c);white-space:nowrap}
+.gbusca button{border:0;background:none;font-size:18px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.gin mark{background:#ffe08a;color:inherit;border-radius:2px;padding:0 1px}
+.gvz{min-height:60px}.gvz .gt{display:flex;align-items:center;padding-left:16px}
+.gleg{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font:500 12px var(--f-mono);color:var(--muted)}
 .gleg i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .gleg .lx{background:var(--c)}.gleg .lp{background:color-mix(in srgb,var(--c) 30%,#fff)}.gleg .lh{background:#d9473a;width:3px;height:14px}
 .gwrap{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;box-shadow:0 10px 26px -18px rgba(15,46,28,.45)}
@@ -621,23 +629,37 @@ function paneCrono(k){
   const barra=(x,fino)=>{ if(x.ini==null) return `<em class="gsem">sem datas na EAP</em>`;
     const dur=x.fim-x.ini+1, ex=Math.max(0,Math.min(1,(T-x.ini+1)/dur));
     return `<div class="gbar${fino?" fino":""}" style="left:${X(x.ini)}px;width:${dur*px}px" title="${esc(x.cod+" "+x.nome)} · ${fD(x.ini)} → ${fD(x.fim)} · ${dur} dias"><i style="width:${ex*100}%"></i></div><span class="gdt" style="left:${X(x.fim+1)+6}px">${fD(x.ini,false)} → ${fD(x.fim,false)} · ${dur} d</span>`; };
-  const linhas=M.macros.map(m=>{const ab=GV.aberto.has(m.cod)&&m.subs.length;
-    return `<div class="gr gm" data-cod="${esc(m.cod)}"><div class="gl"><button class="gtg" ${m.subs.length?"":"disabled"} aria-expanded="${!!ab}" title="${m.subs.length?"Ver subetapas":""}">${m.subs.length?"›":""}</button><b class="gc">${esc(m.cod)}</b><span class="gn">${esc(cap(m.nome))}${m.susp.length?` <span class="gwarn" title="${m.susp.length} atividade(s) com data a conferir na EAP">⚠</span>`:""}</span><span class="gst ${SIT_CLS[m.sit]}">${m.sit}</span></div><div class="gt">${hoje}${barra(m)}</div></div>`
-      +(ab?m.subs.map(s=>{const as=GV.aberto.has(s.cod)&&s.ats.length;
-      return `<div class="gr gs" data-cod="${esc(s.cod)}"><div class="gl"><button class="gtg" ${s.ats.length?"":"disabled"} aria-expanded="${!!as}" title="${s.ats.length?"Ver atividades":""}">${s.ats.length?"›":""}</button><span class="gc">${esc(s.cod)}</span><span class="gn">${esc(s.nome)}</span><span class="gst ${SIT_CLS[s.sit]}">${s.sit}</span></div><div class="gt">${hoje}${barra(s,true)}</div></div>`
-      +(as?s.ats.map(a=>`<div class="gr ga"><div class="gl"><span></span><span class="gc">${esc(a.cod)}</span><span class="gn">${esc(a.nome)}${a.resp?`<small>${esc(a.resp)}</small>`:""}</span><span class="gst ${a.conf?"c-sem":SIT_CLS[a.sit]}">${a.conf?"Conferir datas":a.sit}</span></div><div class="gt">${hoje}${barra(a,true)}</div></div>`).join(""):"");}).join(""):"");}).join("");
-  const marcos=M.marcos.map(m=>`<div class="gr gmc"><div class="gl"><span></span><span class="gc">${esc(m.cod)}</span><span class="gn">${esc(m.nome)}<small>${esc(cap(m.macro))}</small></span><span class="gst ${m.dia==null?"c-sem":m.dia<T?"c-ok":"c-ini"}">${m.dia==null?"Sem data":m.dia<T?"Atingido":"Previsto"}</span></div><div class="gt">${hoje}${m.dia!=null?`<span class="gdia" style="left:${X(m.dia)+px/2}px" title="${esc(m.nome)} · ${fD(m.dia)}">◆</span><span class="gdt" style="left:${X(m.dia)+px/2+12}px">${fD(m.dia)}</span>`:""}</div></div>`).join("");
+  // pesquisa (lupa): mostra só o que bate com o texto, abrindo os níveis acima
+  const q=norm(GV.q||""), bate=(...xs)=>!q||xs.some(x=>norm(x).includes(q));
+  const hl=t=>{ t=String(t??""); if(!q) return esc(t);
+    const ch=[...t], nc=ch.map(c=>c.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()), j=nc.join(""), p=j.indexOf(q);
+    if(p<0) return esc(t); let a=0,acc=0; while(acc<p){acc+=nc[a].length;a++;} let b=a,acc2=0; while(acc2<q.length&&b<ch.length){acc2+=nc[b].length;b++;}
+    return esc(ch.slice(0,a).join(""))+"<mark>"+esc(ch.slice(a,b).join(""))+"</mark>"+hl(ch.slice(b).join("")); };
+  let achados=0;
+  const linhas=M.macros.map(m=>{
+    const mOk=bate(m.cod,m.nome);
+    const subs=m.subs.map(s=>{const sOk=mOk||bate(s.cod,s.nome); const ats=s.ats.filter(a=>sOk||bate(a.cod,a.nome,a.resp)); return {s,sOk,ats,ver:sOk||ats.length};}).filter(x=>!q||x.ver);
+    if(q&&!mOk&&!subs.length) return "";
+    if(q) achados+=(mOk?1:0)+subs.reduce((n,x)=>n+(bate(x.s.cod,x.s.nome)?1:0)+x.ats.filter(a=>bate(a.cod,a.nome,a.resp)).length,0);
+    const desce=subs.some(x=>bate(x.s.cod,x.s.nome)||x.s.ats.some(a=>bate(a.cod,a.nome,a.resp)));
+    const ab=(q&&desce)||(!q&&GV.aberto.has(m.cod)&&m.subs.length)||(q&&GV.aberto.has(m.cod));
+    return `<div class="gr gm" data-cod="${esc(m.cod)}"><div class="gl"><button class="gtg" ${m.subs.length?"":"disabled"} aria-expanded="${!!ab}" title="${m.subs.length?"Ver subetapas":""}">${m.subs.length?"›":""}</button><b class="gc">${hl(m.cod)}</b><span class="gn">${hl(cap(m.nome))}${m.susp.length?` <span class="gwarn" title="${m.susp.length} atividade(s) com data a conferir na EAP">⚠</span>`:""}</span><span class="gst ${SIT_CLS[m.sit]}">${m.sit}</span></div><div class="gt">${hoje}${barra(m)}</div></div>`
+      +(ab?subs.map(({s,sOk,ats})=>{const as=(q&&s.ats.some(a=>bate(a.cod,a.nome,a.resp)))||(GV.aberto.has(s.cod)&&s.ats.length);
+      return `<div class="gr gs" data-cod="${esc(s.cod)}"><div class="gl"><button class="gtg" ${s.ats.length?"":"disabled"} aria-expanded="${!!as}" title="${s.ats.length?"Ver atividades":""}">${s.ats.length?"›":""}</button><span class="gc">${hl(s.cod)}</span><span class="gn">${hl(s.nome)}</span><span class="gst ${SIT_CLS[s.sit]}">${s.sit}</span></div><div class="gt">${hoje}${barra(s,true)}</div></div>`
+      +(as?(q&&!GV.aberto.has(s.cod)?s.ats.filter(a=>bate(a.cod,a.nome,a.resp)):s.ats).map(a=>`<div class="gr ga"><div class="gl"><span></span><span class="gc">${hl(a.cod)}</span><span class="gn">${hl(a.nome)}${a.resp?`<small>${hl(a.resp)}</small>`:""}</span><span class="gst ${a.conf?"c-sem":SIT_CLS[a.sit]}">${a.conf?"Conferir datas":a.sit}</span></div><div class="gt">${hoje}${barra(a,true)}</div></div>`).join(""):"");}).join(""):"");}).join("");
+  const mcs=M.marcos.filter(m=>bate(m.cod,m.nome,m.macro)); if(q) achados+=mcs.length;
+  const marcos=mcs.map(m=>`<div class="gr gmc"><div class="gl"><span></span><span class="gc">${hl(m.cod)}</span><span class="gn">${hl(m.nome)}<small>${hl(cap(m.macro))}</small></span><span class="gst ${m.dia==null?"c-sem":m.dia<T?"c-ok":"c-ini"}">${m.dia==null?"Sem data":m.dia<T?"Atingido":"Previsto"}</span></div><div class="gt">${hoje}${m.dia!=null?`<span class="gdia" style="left:${X(m.dia)+px/2}px" title="${esc(m.nome)} · ${fD(m.dia)}">◆</span><span class="gdt" style="left:${X(m.dia)+px/2+12}px">${fD(m.dia)}</span>`:""}</div></div>`).join("");
   const kp=(t,v,extra="")=>`<div class="gk"><span>${t}</span><b class="num">${v}</b>${extra}</div>`;
   return head(n,"Macroetapas, subetapas e atividades da obra. Clique na seta para abrir cada nível ou use “Abrir tudo”.")+`
   <div class="gks">${kp("Início da obra",fD(M.ini))}${kp("Término previsto",fD(M.fim))}${kp("Prazo total",`${prazo} dias`)}${kp("Prazo decorrido",`${Math.round(dec*100)}%`,`<i class="gpb"><i style="width:${dec*100}%"></i></i>`)}${kp("Macroetapas",`${nC} concluídas · ${nA} em andamento`,`<small>de ${M.macros.length}</small>`)}</div>
   <div class="gbarra"><div class="seg" role="group" aria-label="Escala"><button data-gm="sem" aria-pressed="${GV.modo==="sem"}">Semanas</button><button data-gm="dia" aria-pressed="${GV.modo==="dia"}">Dias</button></div>
     <div class="seg" role="group" aria-label="Detalhe"><button data-gx="1">Abrir tudo</button><button data-gx="0">Só macroetapas</button></div>
-    <div class="gleg"><span><i class="lx"></i>Executado (até hoje)</span><span><i class="lp"></i>Planejado</span><span><i class="lh"></i>Hoje · ${fD(T)}</span><span><b style="color:#c7861a">◆</b> Marco</span></div></div>
+    <div class="gleg"><span><i class="lx"></i>Executado (até hoje)</span><span><i class="lp"></i>Planejado</span><span><i class="lh"></i>Hoje · ${fD(T)}</span><label class="gbusca${GV.q?" on":""}" title="Pesquisar no cronograma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="gq" type="search" placeholder="Pesquisar etapa, atividade, responsável…" value="${esc(GV.q||"")}" autocomplete="off">${GV.q?`<small>${achados} ${achados===1?"resultado":"resultados"}</small><button type="button" id="gqx" title="Limpar">×</button>`:""}</label><span><b style="color:#c7861a">◆</b> Marco</span></div></div>
   <div class="gwrap" id="gwrap"><div class="gin ${GV.modo}" style="--W:${W}px;--px:${px}px;--off:${((T0-T0)%7)*px}px">
     <div class="gr gh1"><div class="gl"><span></span><span class="gc">Cód.</span><span class="gn">Etapa / atividade</span><span class="gst0">Situação</span></div><div class="gt">${meses}</div></div>
     <div class="gr gh2"><div class="gl"></div><div class="gt">${sub}<b class="ghl" style="left:${X(T)+px/2}px">HOJE</b></div></div>
-    ${linhas}
-    <div class="gr gsec"><div class="gl"><span></span><span class="gn">MARCOS DE ENTREGA</span></div><div class="gt"></div></div>
+    ${linhas||(q?`<div class="gr gvz"><div class="gl"></div><div class="gt"><em class="gsem">Nada encontrado para “${esc(GV.q)}”.</em></div></div>`:"")}
+    ${mcs.length||!q?`<div class="gr gsec"><div class="gl"><span></span><span class="gn">MARCOS DE ENTREGA</span></div><div class="gt"></div></div>`:""}
     ${marcos}
   </div></div>
   ${M.susp.length?`<details class="gsusp"><summary>⚠ ${M.susp.length} ${M.susp.length===1?"atividade":"atividades"} com data a conferir na EAP (ficaram fora das barras)</summary><ul>${M.susp.map(a=>`<li><b>${esc(a.cod)}</b> ${esc(a.nome)} — início ${fD(a.ini)} · término ${fD(a.fim)}</li>`).join("")}</ul></details>`:""}`;
@@ -645,6 +667,11 @@ function paneCrono(k){
 addEventListener("resize",()=>{ if(state.e===ETAPAS.length-1&&GV.modo==="sem"){ clearTimeout(GV.rt); GV.rt=setTimeout(render,200);} });
 function ligarCrono(){
   const st=document.getElementById("stage");
+  const qi=document.getElementById("gq");
+  if(qi){ qi.oninput=()=>{ clearTimeout(GV.qt); GV.qt=setTimeout(()=>{ GV.q=qi.value; GV.foco=qi.selectionStart; render(); },180); };
+    qi.onkeydown=e=>{ e.stopPropagation(); if(e.key==="Escape"){ GV.q=""; GV.foco=0; render(); } };
+    if(GV.foco!=null){ qi.focus(); qi.setSelectionRange(GV.foco,GV.foco); GV.foco=null; } }
+  const qx=document.getElementById("gqx"); if(qx) qx.onclick=()=>{ GV.q=""; GV.foco=0; render(); };
   st.querySelectorAll("[data-gm]").forEach(b=>b.onclick=()=>{GV.modo=b.dataset.gm;render();});
   st.querySelectorAll("[data-gx]").forEach(b=>b.onclick=()=>{ GV.aberto=new Set(); if(b.dataset.gx==="1"){ const M=modeloCrono(state.o); (M&&M.macros||[]).forEach(m=>{GV.aberto.add(m.cod); m.subs.forEach(x=>GV.aberto.add(x.cod));}); } const sl=document.getElementById("gwrap").scrollLeft; render(); document.getElementById("gwrap").scrollLeft=sl; });
   st.querySelectorAll(".gm .gtg,.gs .gtg").forEach(b=>b.onclick=()=>{const c=b.closest(".gm,.gs").dataset.cod; GV.aberto.has(c)?GV.aberto.delete(c):GV.aberto.add(c); const sl=document.getElementById("gwrap").scrollLeft; render(); document.getElementById("gwrap").scrollLeft=sl;});
