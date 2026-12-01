@@ -63,7 +63,7 @@ h2{font-size:clamp(30px,3.6vw,48px)}
 .top h1{color:var(--c)}
 
 /* ---------- etapas ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule)}
 .step{background:none;border:0;border-bottom:3px solid transparent;padding:14px 8px 12px;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:baseline;color:var(--muted)}
 .step b{font-family:var(--f-mono);font-weight:500;font-size:12.5px}
 .step span{font-weight:600;font-size:15.5px}
@@ -227,6 +227,62 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .pbox{overflow-x:auto}
 #par{display:block}
 #par text{font-family:var(--f-mono)}
+
+/* ---------- 05 · cronograma ---------- */
+.gvazio{background:var(--panel);border:1px dashed var(--rule);border-radius:10px;padding:36px;text-align:center;color:var(--muted);font-size:15px;line-height:1.6}
+.gks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.gk{background:var(--panel);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.gk span{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.gk b{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--c);line-height:1.05}
+.gk:last-child b{font-size:19px;font-family:var(--f-body);font-weight:700}
+.gk small{font:400 12px var(--f-mono);color:var(--muted)}
+.gpb{display:block;height:6px;border-radius:3px;background:#e3ece6;overflow:hidden;margin-top:6px}.gpb i{display:block;height:100%;background:var(--c)}
+.gbarra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 10px}
+.gbarra .seg{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:4px}
+.gbarra .seg button{background:none;border:0;border-radius:5px;padding:7px 14px;font:500 13px var(--f-mono);color:var(--muted);cursor:pointer}
+.gbarra .seg button[aria-pressed="true"]{background:var(--c);color:#fff}
+.gleg{display:flex;flex-wrap:wrap;gap:16px;font:500 12px var(--f-mono);color:var(--muted)}
+.gleg i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gleg .lx{background:var(--c)}.gleg .lp{background:color-mix(in srgb,var(--c) 30%,#fff)}.gleg .lh{background:#d9473a;width:3px;height:14px}
+.gwrap{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;box-shadow:0 10px 26px -18px rgba(15,46,28,.45)}
+.gin{width:calc(var(--W) + 470px);position:relative}
+.gr{display:flex;min-height:44px;border-bottom:1px solid #e6ece8}
+.gl{position:sticky;left:0;z-index:3;flex:none;width:470px;display:grid;grid-template-columns:22px 46px minmax(0,1fr) 118px;align-items:center;gap:6px;padding:6px 10px 6px 8px;background:var(--panel);border-right:1px solid var(--rule)}
+.gt{position:relative;flex:none;width:var(--W)}
+.gin.dia .gm .gt,.gin.dia .gs .gt,.gin.dia .gmc .gt{background:repeating-linear-gradient(90deg,transparent 0 calc(var(--px)*5),#f1f4f2 calc(var(--px)*5) calc(var(--px)*7))}
+.gin.sem .gm .gt,.gin.sem .gs .gt,.gin.sem .gmc .gt{background:repeating-linear-gradient(90deg,#eef2ef 0 1px,transparent 1px calc(var(--px)*7))}
+.gh1,.gh2{min-height:0}
+.gh1 .gl,.gh1 .gt{background:var(--band);color:#fff}
+.gh1 .gl{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:#a9c4b2;border-right-color:#2e6b45}
+.gh1 .gt{height:30px}
+.gh1 .gt span{position:absolute;top:0;height:30px;display:flex;align-items:center;justify-content:center;font:600 12px var(--f-mono);text-transform:uppercase;border-left:1px solid #2e6b45;color:#dfeee4;overflow:hidden;white-space:nowrap}
+.gh2 .gl,.gh2 .gt{background:var(--band-2)}.gh2 .gl{border-right-color:#2e6b45}
+.gh2 .gt{height:22px}
+.gh2 .gt span{position:absolute;top:0;height:22px;line-height:22px;text-align:center;font:400 10px var(--f-mono);color:#a9c4b2}
+.gin.dia .gh2 .gt span{font-size:9.5px}
+.ghl{position:absolute;top:2px;transform:translateX(-50%);background:#d9473a;color:#fff;font:700 10px var(--f-mono);padding:2px 6px;border-radius:4px;z-index:2}
+.ghoje{position:absolute;top:0;bottom:0;width:2px;background:#d9473a;opacity:.75;z-index:1;transform:translateX(-1px)}
+.gtg{width:22px;height:22px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;transition:transform .2s;padding:0}
+.gtg[aria-expanded="true"]{transform:rotate(90deg)}
+.gtg:disabled{cursor:default}
+.gc{font:500 12px var(--f-mono);color:var(--faint)}
+.gn{font-weight:600;font-size:14px;line-height:1.25;overflow:hidden}
+.gn small{display:block;font:400 11.5px var(--f-mono);color:var(--faint)}
+.gwarn{color:#b4531d;cursor:help}
+.gst,.gst0{justify-self:end;font:600 11px var(--f-mono);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.gst0{color:#a9c4b2}
+.c-ok{background:#e3e8e5;color:#4a5a50}.c-and{background:#d6f0df;color:#11683a}.c-ini{background:#fdf3e1;color:#8a5a0c}.c-sem{background:#fbe9e9;color:#9b2c2c}
+.gbar{position:absolute;top:50%;transform:translateY(-50%);height:20px;border-radius:5px;background:color-mix(in srgb,var(--c) 30%,#fff);overflow:hidden;z-index:2;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,#fff)}
+.gbar i{display:block;height:100%;background:var(--c)}
+.gbar.fino{height:12px;border-radius:4px}
+.gdt{position:absolute;top:50%;transform:translateY(-50%);font:500 11px var(--f-mono);color:var(--muted);white-space:nowrap;z-index:2}
+.gsem{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 11.5px var(--f-mono);color:#9b2c2c;font-style:normal;z-index:2}
+.gs{min-height:34px;background:#fafcfb}.gs .gl{background:#fafcfb}.gs .gn{font-weight:500;font-size:13px;color:var(--muted)}.gs .gst{font-size:10px;opacity:.85}
+.gsec{min-height:32px}.gsec .gl,.gsec .gt{background:#f1f6f2}.gsec .gn{font:700 12px var(--f-mono);letter-spacing:.08em;color:var(--c);grid-column:2 / -1;white-space:nowrap}
+.gdia{position:absolute;top:50%;transform:translate(-50%,-50%);color:#c7861a;font-size:20px;z-index:2;line-height:1}
+.gsusp{margin-top:12px;background:#fdf6ec;border:1px solid #efd7ae;border-radius:8px;padding:10px 14px;font-size:13px;color:#7a4c0a}
+.gsusp summary{cursor:pointer;font-weight:600}.gsusp ul{margin:8px 0 0;padding-left:18px}.gsusp li{margin:3px 0}
+@media (max-width:860px){.gks{grid-template-columns:repeat(2,minmax(0,1fr))}.gl{width:250px;grid-template-columns:18px 36px minmax(0,1fr)}.gl .gst,.gl .gst0{display:none}.gin{width:calc(var(--W) + 250px)}}
 
 @media (max-width:860px){
   .cons{text-align:left}
@@ -481,6 +537,111 @@ function blocoAvisos(k){
       <span>${m.item?esc(m.item):`<b>${esc(m.etapa)}</b>`}${m.item?`<span class="on">${esc(m.etapa)}</span>`:""}</span><span class="dv">${dv(m)}</span></div>`).join("")}</div>`).join("")}
     ${lotes.length>MAXL?`<p class="mais">+ ${lotes.length-MAXL} salvamentos mais antigos</p>`:""}</details>`;
 }
+/* ---------- 05 · Cronograma (Gantt das macroetapas) ----------
+   DMP: dados/eap_dmp.xlsx (EAP do galpão, enviada pelo robô do PC)
+   DPA IV: aba "EAP_Cronograma" da planilha de custos.
+   Macro/Subetapa: datas calculadas pelas atividades de dentro (código começa igual).
+   Atividade com término antes do início, ou início antes do começo do projeto, fica de fora e é avisada. */
+const EAP_FONTE={dmp:{arq:"dados/eap_dmp.xlsx"},dpa:{aba:/eap.?crono/}};
+let EAP={}, SIGE={}, GV={modo:"sem",aberto:new Set()};
+function lerEAP(rows){
+  const hi=rows.findIndex(r=>Array.from(r).some(c=>norm(c)==="codigo eap")); if(hi<0) return null;
+  const h=Array.from(rows[hi]).map(norm), ix=re=>h.findIndex(c=>re.test(c));
+  const col={cod:ix(/^codigo eap/),nome:ix(/^atividade/),pai:ix(/^codigo pai/),tipo:ix(/^tipo/),resp:ix(/^responsavel/),ini:ix(/^inicio/),fim:ix(/^termino/),pct:ix(/concluido/)};
+  const d=v=>typeof v==="number"&&v>36000&&v<73000?Math.floor(v):null;
+  const itens=[];
+  rows.slice(hi+1).forEach(r=>{const cod=r[col.cod]; if(cod==null||String(cod).trim()==="") return; const tipo=norm(r[col.tipo]); if(!/macro|subetapa|atividade|marco/.test(tipo)) return;
+    itens.push({cod:String(cod).trim(),nome:String(r[col.nome]??"").trim(),pai:r[col.pai]!=null?String(r[col.pai]).trim():"",tipo,resp:r[col.resp]??"",ini:d(r[col.ini]),fim:d(r[col.fim]),pct:typeof r[col.pct]==="number"?r[col.pct]:null});});
+  return itens.length?{itens}:null;
+}
+async function carregarEAP(){
+  let mudou=false;
+  for(const [k,f] of Object.entries(EAP_FONTE)){ if(!f.arq) continue;
+    try{ const r=await fetch(f.arq+"?t="+Date.now(),{cache:"no-store"}); if(!r.ok) continue;
+      const buf=await r.arrayBuffer(), sig=assinatura(buf); if(sig===SIGE[k]) continue;
+      const wb=await lerXlsx(buf); let e=null;
+      for(const s of wb.sheets){ e=lerEAP(s.rows); if(e) break; }
+      EAP[k]=e; SIGE[k]=sig; mudou=true;
+    }catch(e){ console.warn("EAP",k,e); }
+  }
+  return mudou;
+}
+function eapDaPlanilha(sheets){
+  for(const [k,f] of Object.entries(EAP_FONTE)){ if(!f.aba) continue;
+    const s=sheets.find(x=>f.aba.test(norm(x.name))); EAP[k]=s?lerEAP(s.rows):null; }
+}
+const hojeSerial=()=>{const t=new Date();return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5+25569;};
+const sDate=s=>new Date((s-25569)*864e5);
+const fD=(s,ano=true)=>s==null?"—":sDate(s).toLocaleDateString("pt-BR",{timeZone:"UTC",day:"2-digit",month:"2-digit",...(ano?{year:"2-digit"}:{})});
+function modeloCrono(k){
+  const E=EAP[k]; if(!E) return null;
+  const its=E.itens, acts=its.filter(x=>x.tipo==="atividade"||x.tipo==="marco");
+  const valido=a=>a.ini!=null&&a.fim!=null&&a.ini<=a.fim;
+  const m1=its.find(x=>x.tipo==="macro"), p1=m1?m1.cod.replace(/\.0+$/,"")+".":"";
+  const ini1=acts.filter(a=>valido(a)&&a.cod.startsWith(p1)).map(a=>a.ini);
+  const base=ini1.length?Math.min(...ini1):Math.min(...acts.filter(valido).map(a=>a.ini));
+  const ok=a=>valido(a)&&a.ini>=base;
+  const susp=acts.filter(a=>(a.ini!=null||a.fim!=null)&&!ok(a));
+  const faixa=pref=>{const xs=acts.filter(a=>a.cod.startsWith(pref)&&ok(a)); return xs.length?{ini:Math.min(...xs.map(a=>a.ini)),fim:Math.max(...xs.map(a=>a.fim))}:{ini:null,fim:null};};
+  const T=hojeSerial();
+  const sit=x=>x.ini==null?"Sem datas":x.fim<T?"Concluída":x.ini<=T?"Em andamento":"A iniciar";
+  const macros=its.filter(x=>x.tipo==="macro").map(m=>{const pref=m.cod.replace(/\.0+$/,"")+".";
+    const r={...m,...faixa(pref)}; r.sit=sit(r); r.susp=susp.filter(a=>a.cod.startsWith(pref));
+    r.subs=its.filter(s=>s.tipo==="subetapa"&&(s.pai===m.cod||s.cod.startsWith(pref))).map(s=>{const q={...s,...faixa(s.cod+".")}; q.sit=sit(q); return q;});
+    return r;});
+  const marcos=its.filter(x=>x.tipo==="marco").map(m=>({...m,dia:(d=>d!=null&&d>=base&&!(m.ini!=null&&m.fim!=null&&m.ini>m.fim)?d:null)(m.fim??m.ini),macro:(macros.find(M=>m.cod.startsWith(M.cod.replace(/\.0+$/,"")+"."))||{}).nome||""}));
+  const com=macros.filter(m=>m.ini!=null);
+  if(!com.length) return {vazio:true,macros,marcos,susp};
+  return {macros,marcos,susp,T,ini:Math.min(...com.map(m=>m.ini)),fim:Math.max(...com.map(m=>m.fim))};
+}
+const SIT_CLS={"Concluída":"c-ok","Em andamento":"c-and","A iniciar":"c-ini","Sem datas":"c-sem"};
+const cap=s=>String(s).toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(E|De|Da|Do|Das|Dos|A|O)\b/g,w=>w.toLowerCase());
+function paneCrono(k){
+  const M=modeloCrono(k), n=ETAPAS.length-1;
+  if(!M) return head(n,"")+`<div class="gvazio">Ainda não há cronograma para esta obra.<br><small>${k==="dpa"?'Preencha as datas na aba <b>EAP_Cronograma</b> da planilha de custos.':'O robô do PC envia a EAP do galpão (arquivo <b>EAP_Galpao…DMP</b>).'}</small></div>`;
+  if(M.vazio) return head(n,"")+`<div class="gvazio">A EAP desta obra ainda não tem datas de início e término.<br><small>${k==="dpa"?'Preencha as colunas Início e Término na aba <b>EAP_Cronograma</b> da planilha de custos.':'Preencha Início e Término na EAP.'} O cronograma aparece aqui sozinho.</small></div>`;
+  const T=M.T, prazo=M.fim-M.ini+1, dec=Math.max(0,Math.min(1,(T-M.ini)/prazo));
+  const nC=M.macros.filter(m=>m.sit==="Concluída").length, nA=M.macros.filter(m=>m.sit==="Em andamento").length;
+  const T0=M.ini-((sDate(M.ini).getUTCDay()+6)%7)-7, T1=M.fim+21;
+  // semanas: a obra inteira cabe na largura da tela; dias: 22 px por dia, com rolagem
+  const larg=(document.getElementById("stage")||{}).clientWidth||1200, esq=innerWidth<=860?250:470;
+  const px=GV.modo==="dia"?22:Math.max(2.2,(larg-esq-4)/(T1-T0)), W=Math.ceil((T1-T0)*px), X=d=>(d-T0)*px;
+  // cabeçalho: meses + semanas/dias
+  let meses="", sub="";
+  for(let d=T0; d<T1;){ const dt=sDate(d), y=dt.getUTCFullYear(), mo=dt.getUTCMonth(), prox=Date.UTC(y,mo+1,1)/864e5+25569, fimM=Math.min(prox,T1);
+    meses+=`<span style="left:${X(d)}px;width:${(fimM-d)*px}px">${dt.toLocaleDateString("pt-BR",{timeZone:"UTC",month:"short"}).replace(".","")}/${String(y).slice(2)}</span>`; d=fimM; }
+  const passo=GV.modo==="dia"?1:(px*7<18?14:7);
+  for(let d=T0; d<T1; d+=passo) sub+=`<span style="left:${X(d)}px;width:${passo*px}px">${sDate(d).getUTCDate()}</span>`;
+  const hoje=`<i class="ghoje" style="left:${X(T)+px/2}px"></i>`;
+  const barra=(x,fino)=>{ if(x.ini==null) return `<em class="gsem">sem datas na EAP</em>`;
+    const dur=x.fim-x.ini+1, ex=Math.max(0,Math.min(1,(T-x.ini+1)/dur));
+    return `<div class="gbar${fino?" fino":""}" style="left:${X(x.ini)}px;width:${dur*px}px" title="${esc(x.cod+" "+x.nome)} · ${fD(x.ini)} → ${fD(x.fim)} · ${dur} dias"><i style="width:${ex*100}%"></i></div><span class="gdt" style="left:${X(x.fim+1)+6}px">${fD(x.ini,false)} → ${fD(x.fim,false)} · ${dur} d</span>`; };
+  const linhas=M.macros.map(m=>{const ab=GV.aberto.has(m.cod)&&m.subs.length;
+    return `<div class="gr gm" data-cod="${esc(m.cod)}"><div class="gl"><button class="gtg" ${m.subs.length?"":"disabled"} aria-expanded="${!!ab}" title="${m.subs.length?"Ver subetapas":""}">${m.subs.length?"›":""}</button><b class="gc">${esc(m.cod)}</b><span class="gn">${esc(cap(m.nome))}${m.susp.length?` <span class="gwarn" title="${m.susp.length} atividade(s) com data a conferir na EAP">⚠</span>`:""}</span><span class="gst ${SIT_CLS[m.sit]}">${m.sit}</span></div><div class="gt">${hoje}${barra(m)}</div></div>`
+      +(ab?m.subs.map(s=>`<div class="gr gs"><div class="gl"><span></span><span class="gc">${esc(s.cod)}</span><span class="gn">${esc(s.nome)}</span><span class="gst ${SIT_CLS[s.sit]}">${s.sit}</span></div><div class="gt">${hoje}${barra(s,true)}</div></div>`).join(""):"");}).join("");
+  const marcos=M.marcos.map(m=>`<div class="gr gmc"><div class="gl"><span></span><span class="gc">${esc(m.cod)}</span><span class="gn">${esc(m.nome)}<small>${esc(cap(m.macro))}</small></span><span class="gst ${m.dia==null?"c-sem":m.dia<T?"c-ok":"c-ini"}">${m.dia==null?"Sem data":m.dia<T?"Atingido":"Previsto"}</span></div><div class="gt">${hoje}${m.dia!=null?`<span class="gdia" style="left:${X(m.dia)+px/2}px" title="${esc(m.nome)} · ${fD(m.dia)}">◆</span><span class="gdt" style="left:${X(m.dia)+px/2+12}px">${fD(m.dia)}</span>`:""}</div></div>`).join("");
+  const kp=(t,v,extra="")=>`<div class="gk"><span>${t}</span><b class="num">${v}</b>${extra}</div>`;
+  return head(n,"Macroetapas da obra e marcos de entrega. Clique numa macroetapa para ver as subetapas.")+`
+  <div class="gks">${kp("Início da obra",fD(M.ini))}${kp("Término previsto",fD(M.fim))}${kp("Prazo total",`${prazo} dias`)}${kp("Prazo decorrido",`${Math.round(dec*100)}%`,`<i class="gpb"><i style="width:${dec*100}%"></i></i>`)}${kp("Macroetapas",`${nC} concluídas · ${nA} em andamento`,`<small>de ${M.macros.length}</small>`)}</div>
+  <div class="gbarra"><div class="seg" role="group" aria-label="Escala"><button data-gm="sem" aria-pressed="${GV.modo==="sem"}">Semanas</button><button data-gm="dia" aria-pressed="${GV.modo==="dia"}">Dias</button></div>
+    <div class="gleg"><span><i class="lx"></i>Executado (até hoje)</span><span><i class="lp"></i>Planejado</span><span><i class="lh"></i>Hoje · ${fD(T)}</span><span><b style="color:#c7861a">◆</b> Marco</span></div></div>
+  <div class="gwrap" id="gwrap"><div class="gin ${GV.modo}" style="--W:${W}px;--px:${px}px;--off:${((T0-T0)%7)*px}px">
+    <div class="gr gh1"><div class="gl"><span></span><span class="gc">Cód.</span><span class="gn">Macroetapa</span><span class="gst0">Situação</span></div><div class="gt">${meses}</div></div>
+    <div class="gr gh2"><div class="gl"></div><div class="gt">${sub}<b class="ghl" style="left:${X(T)+px/2}px">HOJE</b></div></div>
+    ${linhas}
+    <div class="gr gsec"><div class="gl"><span></span><span class="gn">MARCOS DE ENTREGA</span></div><div class="gt"></div></div>
+    ${marcos}
+  </div></div>
+  ${M.susp.length?`<details class="gsusp"><summary>⚠ ${M.susp.length} ${M.susp.length===1?"atividade":"atividades"} com data a conferir na EAP (ficaram fora das barras)</summary><ul>${M.susp.map(a=>`<li><b>${esc(a.cod)}</b> ${esc(a.nome)} — início ${fD(a.ini)} · término ${fD(a.fim)}</li>`).join("")}</ul></details>`:""}`;
+}
+addEventListener("resize",()=>{ if(state.e===ETAPAS.length-1&&GV.modo==="sem"){ clearTimeout(GV.rt); GV.rt=setTimeout(render,200);} });
+function ligarCrono(){
+  const st=document.getElementById("stage");
+  st.querySelectorAll("[data-gm]").forEach(b=>b.onclick=()=>{GV.modo=b.dataset.gm;render();});
+  st.querySelectorAll(".gm .gtg").forEach(b=>b.onclick=()=>{const c=b.closest(".gm").dataset.cod; GV.aberto.has(c)?GV.aberto.delete(c):GV.aberto.add(c); const sl=document.getElementById("gwrap").scrollLeft; render(); document.getElementById("gwrap").scrollLeft=sl;});
+  const w=document.getElementById("gwrap"), h=w&&w.querySelector(".ghl"); if(h&&!GV.rolou){ w.scrollLeft=Math.max(0,parseFloat(h.style.left)-w.clientWidth*0.35); }
+}
+
 const ARQ="dados/planilha.xlsx", ARQ_PPT="dados/roteiro.pptx", INTERVALO_MS=60000;
 let SIGP="";
 /* ---------- roteiro em PowerPoint (dados/roteiro.pptx, enviado pelo robô) ----------
@@ -570,14 +731,14 @@ async function carregar(){
     const res=await fetch(ARQ+"?t="+Date.now(),{cache:"no-store"});
     if(!res.ok) throw new Error("não encontrei "+ARQ+" (HTTP "+res.status+")");
     const buf=await res.arrayBuffer(), sig=assinatura(buf);
-    const mudouPpt=await carregarRoteiro(), mudouMon=await carregarMonday(), mudouAv=await carregarAvisos();
-    if((mudouPpt||mudouMon||mudouAv) && sig===SIG){ render(); }
+    const mudouPpt=await carregarRoteiro(), mudouMon=await carregarMonday(), mudouAv=await carregarAvisos(), mudouEap=await carregarEAP();
+    if((mudouPpt||mudouMon||mudouAv||mudouEap) && sig===SIG){ render(); }
     if(sig!==SIG){
       const wb=await lerXlsx(buf), d={};
       wb.sheets.forEach(s=>{const r=parseSheet(s.rows); if(r&&r.length) d[s.name]=agrupar(r);});
       const faltam=Object.values(OBRAS).filter(o=>!d[o.sheet]).map(o=>o.sheet);
       if(faltam.length) throw new Error("não achei a aba "+faltam.join(" e "));
-      const primeira=!SIG; DATA=d; SIG=sig; PRAZO=lerPrazo(wb.sheets); PLAN=lerPlan(wb.sheets); aplicarPlan();
+      const primeira=!SIG; DATA=d; SIG=sig; PRAZO=lerPrazo(wb.sheets); PLAN=lerPlan(wb.sheets); aplicarPlan(); eapDaPlanilha(wb.sheets);
       st.dataset.mod=wb.modified?fmtDT(wb.modified):"—";
       cabecalho(); render(primeira);
     }
@@ -607,7 +768,7 @@ const OBRAS={
       {t:"Desmontagem da cobertura de enlonamento de caminhões", d:"Mão de obra e locação de munck.", itens:[/enlonamento/i,/munck/i]},
     ]},
 };
-const ETAPAS=[["01","Galpão"],["02","Armazenagem"],["03","Serviços preliminares"],["04","Investimento total"]];
+const ETAPAS=[["01","Galpão"],["02","Armazenagem"],["03","Serviços preliminares"],["04","Investimento total"],["05","Cronograma"]];
 const state={o:"dmp",e:0};
 
 // categoria "Serviço Preliminar": detalhada na etapa 03 e somada normalmente no investimento total
@@ -635,18 +796,19 @@ function render(){
   document.querySelectorAll(".obra").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===state.o));
   document.getElementById("steps").innerHTML=ETAPAS.map(([n,t],i)=>`<button class="step" role="tab" aria-selected="${i===state.e}" data-e="${i}"><b>${n}</b><span>${t}</span></button>`).join("");
   const st=document.getElementById("stage");
-  st.innerHTML=`<section class="pane on" role="tabpanel">${[paneGalpao,paneArm,panePrev,paneInv][state.e](state.o)}</section>`;
+  st.innerHTML=`<section class="pane on" role="tabpanel">${[paneGalpao,paneArm,panePrev,paneInv,paneCrono][state.e](state.o)}</section>`;
   if(state.e===0) startGalpao(o);
   if(state.e===3) drawPar(state.o);
+  if(state.e===4) ligarCrono();
   st.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{state.e=+b.dataset.go;render();});
   st.querySelectorAll(".sig>button").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.toggleAttribute("open-cat");b.setAttribute("aria-expanded",c.hasAttribute("open-cat"));});
   st.querySelectorAll(".cat>button").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.toggleAttribute("open-cat");b.setAttribute("aria-expanded",c.hasAttribute("open-cat"));});
 }
 document.getElementById("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.e=+b.dataset.e;render();});
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
-  if(e.key==="ArrowRight"&&state.e<3){state.e++;render();} else if(e.key==="ArrowLeft"&&state.e>0){state.e--;render();}});
-const nav=i=>`<div class="nav">${i>0?`<button data-go="${i-1}">← ${ETAPAS[i-1][1]}</button>`:""}${i<3?`<button data-go="${i+1}">${ETAPAS[i+1][1]} →</button>`:""}</div>`;
-const head=(i,txt)=>`<div class="ph"><div><p class="eyebrow" style="color:var(--c)">Etapa ${ETAPAS[i][0]} de 04</p><h2 style="margin-top:8px">${ETAPAS[i][1]}</h2>${txt?`<p>${txt}</p>`:""}</div>${nav(i)}</div>`;
+  if(e.key==="ArrowRight"&&state.e<ETAPAS.length-1){state.e++;render();} else if(e.key==="ArrowLeft"&&state.e>0){state.e--;render();}});
+const nav=i=>`<div class="nav">${i>0?`<button data-go="${i-1}">← ${ETAPAS[i-1][1]}</button>`:""}${i<ETAPAS.length-1?`<button data-go="${i+1}">${ETAPAS[i+1][1]} →</button>`:""}</div>`;
+const head=(i,txt)=>`<div class="ph"><div><p class="eyebrow" style="color:var(--c)">Etapa ${ETAPAS[i][0]} de ${String(ETAPAS.length).padStart(2,"0")}</p><h2 style="margin-top:8px">${ETAPAS[i][1]}</h2>${txt?`<p>${txt}</p>`:""}</div>${nav(i)}</div>`;
 
 /* 01 · Galpão */
 function paneGalpao(k){
