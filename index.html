@@ -298,6 +298,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
   .big{position:static}
   .kpis{position:static}
 }
+.pane.fixo,.pane.fixo [data-a],.pane.fixo .cat .tr i{animation:none}
 @media (prefers-reduced-motion:reduce){.pane.on,.pane [data-a],.cat .tr i{animation:none}}
 </style>
 </head>
@@ -804,10 +805,14 @@ function render(){
   document.querySelectorAll(".obra").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===state.o));
   document.getElementById("steps").innerHTML=ETAPAS.map(([n,t],i)=>`<button class="step" role="tab" aria-selected="${i===state.e}" data-e="${i}"><b>${n}</b><span>${t}</span></button>`).join("");
   const st=document.getElementById("stage");
-  st.innerHTML=`<section class="pane on" role="tabpanel">${[paneGalpao,paneArm,panePrev,paneInv,paneCrono][state.e](state.o)}</section>`;
+  // redesenho da mesma etapa (clique no cronograma, atualização automática): sem animação de entrada
+  const mesma=render.ult===state.o+"|"+state.e; render.ult=state.o+"|"+state.e;
+  const y=scrollY, hMin=st.offsetHeight; if(mesma) st.style.minHeight=hMin+"px";
+  st.innerHTML=`<section class="pane on${mesma?" fixo":""}" role="tabpanel">${[paneGalpao,paneArm,panePrev,paneInv,paneCrono][state.e](state.o)}</section>`;
   if(state.e===0) startGalpao(o);
   if(state.e===3) drawPar(state.o);
   if(state.e===4) ligarCrono();
+  if(mesma){ st.style.minHeight=""; scrollTo(scrollX,y); }
   st.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{state.e=+b.dataset.go;render();});
   st.querySelectorAll(".sig>button").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.toggleAttribute("open-cat");b.setAttribute("aria-expanded",c.hasAttribute("open-cat"));});
   st.querySelectorAll(".cat>button").forEach(b=>b.onclick=()=>{const c=b.parentElement;c.toggleAttribute("open-cat");b.setAttribute("aria-expanded",c.hasAttribute("open-cat"));});
